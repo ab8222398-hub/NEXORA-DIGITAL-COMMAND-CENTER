@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA – Digital Command Center",
+  "description": "A next-generation personal operating system for tasks, projects, goals, focus sessions, productivity analytics, and AI command assistance.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,960 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User workspace profile and persisted dashboard layout preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "roleTitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "accentTheme": {
+          "type": "string",
+          "enum": ["cyan", "purple", "blue"]
+        },
+        "dailyFocusTargetMinutes": {
+          "type": "number"
+        },
+        "onboardingCompleted": {
+          "type": "boolean"
+        },
+        "enabledWidgets": {
+          "type": "array"
+        },
+        "widgetOrder": {
+          "type": "array"
+        },
+        "soundEnabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "roleTitle",
+        "accentTheme",
+        "dailyFocusTargetMinutes",
+        "onboardingCompleted",
+        "enabledWidgets",
+        "widgetOrder",
+        "soundEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrivateAccount": {
+      "title": "PrivateAccount",
+      "description": "Isolated PII record containing user email address.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    },
+    "TwoFactorConfig": {
+      "title": "TwoFactorConfig",
+      "description": "Encrypted server-sealed TOTP 2-Step Verification configuration and SHA-256 hashed recovery backup codes.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["totp"]
+        },
+        "sealedSecret": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "recoveryCodeHashes": {
+          "type": "array"
+        },
+        "remainingRecoveryCount": {
+          "type": "number"
+        },
+        "enrolledAt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "lastVerifiedAt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "enabled",
+        "method",
+        "sealedSecret",
+        "recoveryCodeHashes",
+        "remainingRecoveryCount",
+        "enrolledAt",
+        "lastVerifiedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "User-owned project container for organizing tasks and deadlines.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused", "completed"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "accent": {
+          "type": "string",
+          "enum": ["cyan", "purple", "blue", "emerald", "amber"]
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "description",
+        "status",
+        "priority",
+        "accent",
+        "dueDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Actionable personal or project-linked task.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 800
+        },
+        "status": {
+          "type": "string",
+          "enum": ["todo", "in_progress", "done"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "estimatedMinutes": {
+          "type": "number"
+        },
+        "completedAt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "title",
+        "notes",
+        "status",
+        "priority",
+        "dueDate",
+        "estimatedMinutes",
+        "completedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "Measurable personal or professional milestone with progress tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["career", "health", "learning", "creative", "finance"]
+        },
+        "targetValue": {
+          "type": "number"
+        },
+        "currentValue": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "deadline": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "achieved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "targetValue",
+        "currentValue",
+        "unit",
+        "deadline",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Recurring daily or weekly habit with bounded date history.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "cadence": {
+          "type": "string",
+          "enum": ["daily", "weekdays", "weekends"]
+        },
+        "targetPerWeek": {
+          "type": "number"
+        },
+        "completedDates": {
+          "type": "array"
+        },
+        "streak": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "cadence",
+        "targetPerWeek",
+        "completedDates",
+        "streak",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Completed deep-work or sprint focus session.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "taskId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["deep_work", "sprint", "recovery"]
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "label",
+        "taskId",
+        "durationMinutes",
+        "mode",
+        "dateKey",
+        "completedAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User-scheduled reminder or command center notification.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "category": {
+          "type": "string",
+          "enum": ["reminder", "deadline", "focus", "goal"]
+        },
+        "remindAt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "message",
+        "category",
+        "remindAt",
+        "isRead",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Persisted conversational turn with NEXORA AI assistant.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "role", "content", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Real user action log entry rendered in dashboard activity stream.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "module": {
+          "type": "string",
+          "enum": ["tasks", "projects", "goals", "habits", "focus", "ai", "widgets", "mood", "security"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "action", "module", "createdAt"]
+    },
+    "MoodEntry": {
+      "title": "MoodEntry",
+      "description": "Daily user mental state check-in correlated with productivity analytics.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "mood": {
+          "type": "string",
+          "enum": ["energized", "focused", "calm", "tired", "stressed"]
+        },
+        "score": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "dateKey", "mood", "score", "note", "createdAt", "updatedAt"]
+    },
+    "SecurityEvent": {
+      "title": "SecurityEvent",
+      "description": "Persisted device integrity, anti-tamper, anti-hooking, or session fraud threat event.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["integrity", "tampering", "hooking", "session_fraud", "ota_policy"]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved", "blocked"]
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "deviceFingerprint": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "severity",
+        "status",
+        "detail",
+        "deviceFingerprint",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SecuritySession": {
+      "title": "SecuritySession",
+      "description": "Device-bound user session posture and revocation state.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceFingerprint": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "platformLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "appVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "trustStatus": {
+          "type": "string",
+          "enum": ["verified", "flagged", "revoked"]
+        },
+        "riskScore": {
+          "type": "number"
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "deviceFingerprint",
+        "platformLabel",
+        "appVersion",
+        "trustStatus",
+        "riskScore",
+        "lastSeenAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OtaSecurityRule": {
+      "title": "OtaSecurityRule",
+      "description": "Over-the-air runtime integrity, version gating, and anti-fraud enforcement rule.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "targetPlatform": {
+          "type": "string",
+          "enum": ["all", "android", "ios", "web"]
+        },
+        "ruleType": {
+          "type": "string",
+          "enum": ["integrity", "anti_tamper", "anti_hooking", "session_fraud", "min_version"]
+        },
+        "minVersion": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "action": {
+          "type": "string",
+          "enum": ["monitor", "challenge", "block"]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "targetPlatform",
+        "ruleType",
+        "minVersion",
+        "action",
+        "enabled",
+        "description",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiGuardrailPolicy": {
+      "title": "AiGuardrailPolicy",
+      "description": "Production AI guardrail configuration, PII/secret redaction, rate limits, and active compliance framework.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "blockPromptInjection": {
+          "type": "boolean"
+        },
+        "redactPiiAndSecrets": {
+          "type": "boolean"
+        },
+        "enforceWorkspaceGrounding": {
+          "type": "boolean"
+        },
+        "maxPromptChars": {
+          "type": "number"
+        },
+        "rateLimitPerMinute": {
+          "type": "number"
+        },
+        "complianceFramework": {
+          "type": "string",
+          "enum": ["SOC2", "ISO27001", "GDPR", "HIPAA", "EU_AI_ACT"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "blockPromptInjection",
+        "redactPiiAndSecrets",
+        "enforceWorkspaceGrounding",
+        "maxPromptChars",
+        "rateLimitPerMinute",
+        "complianceFramework",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiWorkloadTrace": {
+      "title": "AiWorkloadTrace",
+      "description": "Immutable AI workload execution, latency, token volume, redaction, and guardrail enforcement audit record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "redacted", "blocked", "rate_limited", "error"]
+        },
+        "latencyMs": {
+          "type": "number"
+        },
+        "estimatedTokens": {
+          "type": "number"
+        },
+        "piiRedactedCount": {
+          "type": "number"
+        },
+        "injectionRisk": {
+          "type": "string",
+          "enum": ["none", "low", "medium", "high"]
+        },
+        "complianceFramework": {
+          "type": "string",
+          "enum": ["SOC2", "ISO27001", "GDPR", "HIPAA", "EU_AI_ACT"]
+        },
+        "promptPreview": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "policyFindings": {
+          "type": "array"
+        },
+        "executionHash": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "model",
+        "status",
+        "latencyMs",
+        "estimatedTokens",
+        "piiRedactedCount",
+        "injectionRisk",
+        "complianceFramework",
+        "promptPreview",
+        "policyFindings",
+        "executionHash",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User workspace profile and dashboard layout preferences."
+    },
+    "/users/{userId}/private/account": {
+      "schema": { "$ref": "#/entities/PrivateAccount" },
+      "description": "Isolated PII record for user email."
+    },
+    "/users/{userId}/private/twoFactor": {
+      "schema": { "$ref": "#/entities/TwoFactorConfig" },
+      "description": "Server-sealed 2-Step Verification (TOTP) config and hashed recovery backup codes."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "User projects."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "User tasks optionally linked to a project."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/Goal" },
+      "description": "User goals."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "User habits."
+    },
+    "/users/{userId}/focusSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "Completed focus sessions."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notifications and reminders."
+    },
+    "/users/{userId}/aiMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/AiMessage" },
+      "description": "Persisted AI assistant conversation history."
+    },
+    "/users/{userId}/activity/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Recent user workspace actions."
+    },
+    "/users/{userId}/moodLogs/{moodId}": {
+      "schema": { "$ref": "#/entities/MoodEntry" },
+      "description": "Daily mental state check-ins keyed by local date (YYYY-MM-DD)."
+    },
+    "/users/{userId}/securityEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/SecurityEvent" },
+      "description": "Device integrity, anti-tamper, anti-hooking, and session fraud threat events."
+    },
+    "/users/{userId}/securitySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/SecuritySession" },
+      "description": "Verified device-bound user sessions and trust status."
+    },
+    "/users/{userId}/otaRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/OtaSecurityRule" },
+      "description": "Over-the-air security policy rules."
+    },
+    "/users/{userId}/aiPolicies/{policyId}": {
+      "schema": { "$ref": "#/entities/AiGuardrailPolicy" },
+      "description": "AI workload guardrail and compliance policy settings."
+    },
+    "/users/{userId}/aiWorkloads/{traceId}": {
+      "schema": { "$ref": "#/entities/AiWorkloadTrace" },
+      "description": "Immutable AI execution and guardrail audit logs."
+    }
+  }
+}
